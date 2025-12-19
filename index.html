@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 THE MEGA SURPRISE 🌸</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+
+/* 1. START OVERLAY - THE GATEWAY */
+#overlay {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+background: radial-gradient(circle, #ff9a9e, #fad0c4, #fbc2eb);
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+z-index: 10000; text-align: center; color: white; transition: 1s ease-in-out;
+}
+.mega-btn {
+font-size: 120px; background: none; border: none; cursor: pointer;
+animation: megaPulse 1s infinite; filter: drop-shadow(0 0 30px white);
+}
+@keyframes megaPulse { 0% {transform: scale(1);} 50% {transform: scale(1.2);} 100% {transform: scale(1);} }
+
+/* 2. ENHANCED MEGA BACKGROUND */
+body {
+margin: 0; height: 100vh; overflow: hidden;
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+background: #fbc2eb;
+background: linear-gradient(-45deg, #ff9a9e, #fbc2eb, #a18cd1, #80d0ff);
+background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+font-family: 'Quicksand', sans-serif;
+cursor: none;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* 3. HEART CURSOR TRAIL */
+.trail {
+position: absolute; pointer-events: none;
+font-size: 25px; animation: megaFade 1.2s forwards; z-index: 9999;
+}
+@keyframes megaFade {
+0% { transform: scale(1) rotate(0deg); opacity: 1; }
+100% { transform: scale(0.3) rotate(360deg) translateY(-100px); opacity: 0; }
+}
+
+/* 4. THE MEGA CARD */
+.card-container { perspective: 2000px; width: 380px; height: 650px; z-index: 50; }
+.card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.card-container:hover .card { transform: rotateY(-180deg); }
+
+.front, .back {
+position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+border-radius: 50px; border: 15px solid white; display: flex; flex-direction: column;
+justify-content: center; align-items: center; padding: 30px; box-sizing: border-box;
+box-shadow: 0 40px 100px rgba(216, 27, 96, 0.5);
+}
+.front { background: rgba(255, 240, 246, 0.9); color: #8e24aa; backdrop-filter: blur(5px); }
+.back { background: #ffffff; transform: rotateY(180deg); color: #ad1457; justify-content: flex-start; overflow-y: auto; }
+
+/* Photo Frame */
+.photo-frame {
+width: 160px; height: 160px; border-radius: 50%;
+border: 8px solid #fbc2eb; overflow: hidden; margin-top: 10px; flex-shrink: 0;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: photoFloat 3s ease-in-out infinite;
+}
+@keyframes photoFloat { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* THE HUGE PARAGRAPH */
+.big-para {
+font-size: 0.9rem; line-height: 1.7; color: #ad1457; font-weight: 700;
+background: #fff9fa; padding: 25px; border-radius: 30px; border: 4px dashed #f8bbd0;
+margin-top: 20px; text-align: center;
+}
+
+/* 5. FLOATING ELEMENTS */
+.emoji { position: absolute; bottom: -100px; animation: floatUp 8s linear infinite; pointer-events: none; z-index: 1; }
+@keyframes floatUp { 0% {transform: translateY(0) rotate(0deg);} 100% {transform: translateY(-120vh) rotate(360deg);} }
+
+#timer-box {
+background: white; padding: 15px 40px; border-radius: 50px;
+margin-bottom: 25px; border: 5px solid #ffffff; z-index: 100;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+#timer { font-family: 'Fredoka One'; color: #d81b60; font-size: 1.8rem; letter-spacing: 2px; }
+</style>
+</head>
+<body onmousemove="spawnTrail(event)" ontouchmove="spawnTrail(event)">
+
+<div id="overlay">
+<h1 style="font-family: 'Fredoka One'; font-size: 50px; text-shadow: 2px 2px #d81b60;">MEGA SURPRISE</h1>
+<button class="mega-btn" onclick="megaLaunch()">💖</button>
+<p style="font-weight: bold; font-size: 20px;">Touch the Heart for <br><b>Raataan Lambiyan</b></p>
+</div>
+
+<audio id="mySong" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<div id="timer-box">
+<div id="timer">Loading...</div>
+</div>
+
+<div class="card-container">
+<div class="card">
+<div class="front">
+<div style="font-size: 6rem; animation: megaPulse 1.5s infinite;">🎂</div>
+<h1 style="font-family: 'Fredoka One'; font-size: 2.5rem; margin: 10px 0;">Happy Birthday</h1>
+<p style="font-size: 1.8rem; font-weight: bold; color: #f06292;">ALMOST HERE! ✨</p>
+<div style="font-size: 3rem; margin-top: 20px;">🎀 🦄 🍭 🦄 🎀</div>
+<p style="font-size: 0.9rem; margin-top: 40px;">(Flip it to unlock the magic!)</p>
+</div>
+
+<div class="back">
+<div class="photo-frame"><img src="photo.jpg" alt="Birthday Star"></div>
+<h2 style="font-family: 'Fredoka One'; margin: 15px 0 0 0; font-size: 2rem;">Dear Special Someone! 💖</h2>
+<div class="big-para">
+Raataan lambiyan lambiyan re... 🎶 I wanted to do something mega, something huge, and something as special as you are! In just TWO DAYS, the world is going to celebrate the birth of the most amazing person I know. 💖 You are the literal sparkle in every room and the melody in every song. You deserve a day that is filled with pink velvet cakes, a sky full of purple balloons, and endless laughter. 🍭🎀 I've been counting down the hours because I can't wait to see you smile on your big day. May this birthday be the start of your most successful, joyful, and magical year yet. I am sending you a galaxy of virtual hugs, a mountain of your favorite treats, and all the love that my heart can hold! You are a true gem, a bright star, and I am so lucky to know you. Get ready for the bestest birthday ever! 🧁🎀✨ 🍬 🍡 🍦 🌈 🦄 💘
+</div>
+<div style="font-size: 2.5rem; margin: 20px;">🧸 🌈 🍰 🍡 🥳 🎈</div>
+<p style="font-weight: bold; color: #ff3385; font-size: 1.2rem;">I LOVE YOU TO THE MOON! 💞</p>
+</div>
+</div>
+</div>
+
+<script>
+function megaLaunch() {
+const song = document.getElementById('mySong');
+song.play();
+document.getElementById('overlay').style.opacity = '0';
+setTimeout(() => { document.getElementById('overlay').style.display = 'none'; }, 800);
+
+// Mega density of emojis
+setInterval(createEmoji, 120); 
+}
+
+// --- ENHANCED TRAIL ---
+function spawnTrail(e) {
+const t = document.createElement('div');
+t.className = 'trail';
+const icons = ['💖','✨','🌸','💝','💕','⭐','🍭'];
+t.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+
+const x = e.pageX || e.touches[0].pageX;
+const y = e.pageY || e.touches[0].pageY;
+
+t.style.left = x + 'px';
+t.style.top = y + 'px';
+
+document.body.appendChild(t);
+setTimeout(() => { t.remove(); }, 1200);
+}
+
+// Countdown
+function updateTimer() {
+const target = new Date("December 20, 2025 00:00:00").getTime();
+const now = new Date().getTime();
+const diff = target - now;
+const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+const s = Math.floor((diff % (1000 * 60)) / 1000);
+document.getElementById('timer').innerHTML = `${d}D : ${h}H : ${m}M : ${s}S`;
+}
+setInterval(updateTimer, 1000);
+
+// Emoji Rain
+const icons = ['🌸', '💖', '✨', '🦄', '🍭', '🎀', '🧸', '🍬', '🌈', '🍓', '🧁', '💘', '🍡', '🍦', '🍩', '🦋', '🎈', '⭐'];
+function createEmoji() {
+const e = document.createElement('div');
+e.className = 'emoji';
+e.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+e.style.left = Math.random() * 100 + 'vw';
+e.style.fontSize = Math.random() * 20 + 25 + 'px';
+e.style.animationDuration = Math.random() * 3 + 4 + 's';
+document.body.appendChild(e);
+setTimeout(() => e.remove(), 8000);
+}
+</script>
+</body>
+</html>

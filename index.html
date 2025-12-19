@@ -109,7 +109,7 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 </div>
 
 <div class="back">
-<div class="photo-frame"><img src="photo.jpg" alt="Birthday Star"></div>
+<div class="photo-frame"><img src="https://i.ibb.co/3mqZWLNn/photo.jpg" alt="Birthday Star"></div>
 <h2 style="font-family: 'Fredoka One'; margin: 15px 0 0 0; font-size: 2rem;">Dear Special Someone! 💖</h2>
 <div class="big-para">
 Raataan lambiyan lambiyan re... 🎶 I wanted to do something mega, something huge, and something as special as you are! In just TWO DAYS, the world is going to celebrate the birth of the most amazing person I know. 💖 You are the literal sparkle in every room and the melody in every song. You deserve a day that is filled with pink velvet cakes, a sky full of purple balloons, and endless laughter. 🍭🎀 I've been counting down the hours because I can't wait to see you smile on your big day. May this birthday be the start of your most successful, joyful, and magical year yet. I am sending you a galaxy of virtual hugs, a mountain of your favorite treats, and all the love that my heart can hold! You are a true gem, a bright star, and I am so lucky to know you. Get ready for the bestest birthday ever! 🧁🎀✨ 🍬 🍡 🍦 🌈 🦄 💘
@@ -138,8 +138,8 @@ t.className = 'trail';
 const icons = ['💖','✨','🌸','💝','💕','⭐','🍭'];
 t.innerHTML = icons[Math.floor(Math.random()*icons.length)];
 
-const x = e.pageX || e.touches[0].pageX;
-const y = e.pageY || e.touches[0].pageY;
+const x = e.pageX || (e.touches && e.touches[0].pageX);
+const y = e.pageY || (e.touches && e.touches[0].pageY);
 
 t.style.left = x + 'px';
 t.style.top = y + 'px';
